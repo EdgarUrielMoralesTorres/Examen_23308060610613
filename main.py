@@ -2,7 +2,7 @@ import flet as ft
 
 def main(page: ft.Page):
     page.title = "Examen Final - Registro de Participantes"
-    titulo=ft.Text("Test")
+    titulo=ft.Text("Registro de Participantes", size=30, weight=ft.FontWeight.BOLD)
     page.vertical_alignment = ft.MainAxisAlignment.CENTER
 
     nom=ft.TextField(
@@ -22,7 +22,21 @@ def main(page: ft.Page):
         ],
     ) 
     
-    ve=ft.Checkbox(label="Requiere computadora portátil", value=False)
+    ve=ft.Checkbox(label="Requiere computadora portatil", value=False)
+    
+    mod = ft.RadioGroup(
+        value="", 
+        content=ft.Column([
+            ft.Radio(value="completo", label="Pago completo"),
+            ft.Radio(value="cuotas", label="Pago por cuotas"),
+        ])
+    )
+    
+    bot = ft.Button(
+        content="Mostrar ficha del participante",
+        bgcolor=ft.Colors.GREY
+    )
+
     
     Exp=ft.Slider(label="Nivel Experiencia", value=1, min=1 ,max=5, divisions=5)
     
@@ -31,12 +45,11 @@ def main(page: ft.Page):
         nom,
         corr,
         tall,
+        ft.Text("Modalidad de pago"),
+        mod,
         ve,
         Exp,
-          
-        
-    )
+        bot )
 
 ft.run(main)
-
 
